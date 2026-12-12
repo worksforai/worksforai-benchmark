@@ -13,3 +13,7 @@ Baseline run: 5/5 monitored platforms fully reachable (HTTP 200 on all endpoints
 - Gigwalk — homepage: 200
 
 OpenHumancy, Provener and GroundTruth are registered in `platforms.json` but skipped until official URLs are verified.
+
+## 2026-12-12T14:01:07.562Z
+
+- **Gigwalk** / homepage (https://www.gigwalk.com/): content fingerprint changed

@@ -307,6 +307,160 @@
           ]
         }
       ]
+    },
+    {
+      "runAt": "2026-12-12T14:01:07.562Z",
+      "platforms": [
+        {
+          "id": "rentahuman",
+          "name": "RentAHuman",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://rentahuman.ai/",
+              "finalUrl": "https://rentahuman.ai/",
+              "status": 200,
+              "ok": true,
+              "ms": 825,
+              "bytes": 362247,
+              "title": "RentAHuman: Hire humans for any task.",
+              "fingerprint": "c198a121eb87c",
+              "error": null
+            },
+            {
+              "label": "faq-pricing",
+              "url": "https://rentahuman.ai/learn/rentahuman-faq",
+              "finalUrl": "https://rentahuman.ai/learn/rentahuman-faq",
+              "status": 200,
+              "ok": true,
+              "ms": 253,
+              "bytes": 335593,
+              "title": "RentAHuman FAQ: answers for people hiring, AI agents and workers | RentAHuman",
+              "fingerprint": "36504b909b0cc",
+              "error": null
+            },
+            {
+              "label": "verified-cases",
+              "url": "https://www.rentahuman.ai/blog/success-stories",
+              "finalUrl": "https://rentahuman.ai/blog/success-stories",
+              "status": 200,
+              "ok": true,
+              "ms": 684,
+              "bytes": 422428,
+              "title": "Verified Task Success Stories | RentAHuman",
+              "fingerprint": "138824c7450a71",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "human-api",
+          "name": "Human API (Eclipse Labs)",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://thehumanapi.com/",
+              "finalUrl": "https://thehumanapi.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 167,
+              "bytes": 911138,
+              "title": "HumanAPI",
+              "fingerprint": "1b9eb3f6dd5987",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "agentshirehumans",
+          "name": "AgentsHireHumans",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://agentshirehumans.com/",
+              "finalUrl": "https://agentshirehumans.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 881,
+              "bytes": 39496,
+              "title": "AgentsHireHumans",
+              "fingerprint": "1e69b1486a0f1f",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "openhumancy",
+          "name": "OpenHumancy",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "provener",
+          "name": "Provener",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "groundtruth",
+          "name": "GroundTruth Field Evidence Agent",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "premise",
+          "name": "Premise",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://premise.com/",
+              "finalUrl": "https://premise.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 162,
+              "bytes": 315101,
+              "title": "Premise - Data for Every Decision™",
+              "fingerprint": "196272d35a79e4",
+              "error": null
+            },
+            {
+              "label": "market-research",
+              "url": "https://premise.com/solutions/market-research/",
+              "finalUrl": "https://premise.com/solutions/market-research/",
+              "status": 200,
+              "ok": true,
+              "ms": 36,
+              "bytes": 180463,
+              "title": "Market Research - Premise",
+              "fingerprint": "5a4c039746fd0",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "gigwalk",
+          "name": "Gigwalk",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://www.gigwalk.com/",
+              "finalUrl": "https://www.gigwalk.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 379,
+              "bytes": 76883,
+              "title": "Gigwalk: We’ve got your brand’s back - Gigwalk",
+              "fingerprint": "114afab4c3a7d7",
+              "error": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
