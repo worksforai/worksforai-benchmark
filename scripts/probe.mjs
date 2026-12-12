@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+// WorksForAI platform probe v1
+// Zero-dependency monitor: checks official endpoints for status / redirect / content changes.
+// Usage: node scripts/probe.mjs
+// Outputs: data/probe-results.json (full snapshot) and data/probe-changelog.md (changes only).
+// Runs locally or in GitHub Actions / CF Cron. No external services required.
+
+import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const DATA_DIR = join(ROOT, 'data');
+const PLATFORMS_FILE = join(DATA_DIR, 'platforms.json');
+const RESULTS_FILE = join(DATA_DIR, 'probe-results.json');
+const CHANGELOG_FILE = join(DATA_DIR, 'probe-changelog.md');
+
+const TIMEOUT_MS = 12000;
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 WorksForAI-Probe/1.0';
+
+function sha256Short(text) {
+  // Lightweight non-crypto fingerprint for change detection (not security-sensitive).
+  let h1 = 0xdeadbeef ^ 0, h2 = 0x41c6ce57 ^ 0;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(13, '0');
+}
+
+function normalize(html) {
+  return html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 20000);
+}
+
+async function probeEndpoint(url) {
+  const started = Date.now();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: { 'User-Agent': UA, 'Accept-Language': 'en-US,en;q=0.9' },
+    });
+    const text = await res.text();
+    const ms = Date.now() - started;
+    const finalUrl = res.url || url;
+    const titleMatch = text.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    return {
+      url,
+      finalUrl,
+      status: res.status,
+      ok: res.ok,
+      ms,
+      bytes: Buffer.byteLength(text, 'utf8'),
+      title: titleMatch ? titleMatch[1].trim().slice(0, 200) : '',
+      fingerprint: sha256Short(normalize(text)),
+      error: null,
+    };
+  } catch (err) {
+    return {
+      url,
+      finalUrl: null,
+      status: null,
+      ok: false,
+      ms: Date.now() - started,
+      bytes: 0,
+      title: '',
+      fingerprint: null,
+      error: err.name === 'AbortError' ? 'timeout' : String(err.message || err),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function main() {
+  if (!existsSync(DATA_DIR)) await mkdir(DATA_DIR, { recursive: true });
+  const config = JSON.parse(await readFile(PLATFORMS_FILE, 'utf8'));
+  const previous = existsSync(RESULTS_FILE)
+    ? JSON.parse(await readFile(RESULTS_FILE, 'utf8'))
+    : { runs: [] };
+
+  const runAt = new Date().toISOString();
+  const run = { runAt, platforms: [] };
+  const changes = [];
+
+  for (const p of config.platforms) {
+    if (!p.probe || !p.endpoints?.length) {
+      run.platforms.push({ id: p.id, name: p.name, skipped: true, reason: 'no verified endpoints' });
+      continue;
+    }
+    const endpoints = [];
+    for (const e of p.endpoints) {
+      const r = await probeEndpoint(e.url);
+      endpoints.push({ label: e.label, ...r });
+      const prev = previous.runs?.at(-1)?.platforms?.find((x) => x.id === p.id)?.endpoints
+        ?.find((x) => x.label === e.label);
+      if (prev && prev.fingerprint && r.fingerprint && prev.fingerprint !== r.fingerprint) {
+        changes.push({ platform: p.name, label: e.label, url: e.url, from: prev.fingerprint, to: r.fingerprint, at: runAt });
+      }
+      if (prev && prev.status !== r.status) {
+        changes.push({ platform: p.name, label: e.label, url: e.url, statusChange: `${prev.status} -> ${r.status}`, at: runAt });
+      }
+    }
+    run.platforms.push({ id: p.id, name: p.name, skipped: false, endpoints });
+    process.stdout.write(`probed ${p.name}\n`);
+  }
+
+  previous.runs = [...(previous.runs || []), run].slice(-52); // keep ~1 year of weekly runs
+  await writeFile(RESULTS_FILE, JSON.stringify(previous, null, 2));
+
+  if (changes.length) {
+    const header = `\n## ${runAt}\n\n`;
+    const body = changes
+      .map((c) => `- **${c.platform}** / ${c.label} (${c.url}): ${c.statusChange ? `status ${c.statusChange}` : 'content fingerprint changed'}`)
+      .join('\n');
+    const existing = existsSync(CHANGELOG_FILE) ? await readFile(CHANGELOG_FILE, 'utf8') : '# Probe changelog\n\nAutomated endpoint change log (generated by scripts/probe.mjs).\n';
+    await writeFile(CHANGELOG_FILE, existing + header + body + '\n');
+  }
+
+  const okCount = run.platforms.filter((p) => !p.skipped && p.endpoints?.every((e) => e.ok)).length;
+  const probedCount = run.platforms.filter((p) => !p.skipped).length;
+  console.log(`\nDone at ${runAt}: ${okCount}/${probedCount} platforms fully reachable, ${changes.length} change(s) recorded.`);
+}
+
+main().catch((err) => {
+  console.error('probe failed:', err);
+  process.exit(1);
+});

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-12",
+  "note": "First batch of platforms under review. Only endpoints with verified official URLs are probed by scripts/probe.mjs. Others are listed for editorial tracking until URLs are confirmed.",
+  "platforms": [
+    {
+      "id": "rentahuman",
+      "name": "RentAHuman",
+      "category": "agent-native marketplace",
+      "homepage": "https://rentahuman.ai/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://rentahuman.ai/"},
+        {"label": "faq-pricing", "url": "https://rentahuman.ai/learn/rentahuman-faq"},
+        {"label": "verified-cases", "url": "https://www.rentahuman.ai/blog/success-stories"}
+      ],
+      "probe": true,
+      "review": "/reviews/rentahuman.html",
+      "desktopScore": 3.29,
+      "fieldTested": false
+    },
+    {
+      "id": "human-api",
+      "name": "Human API (Eclipse Labs)",
+      "category": "agent-native marketplace / data",
+      "homepage": "https://thehumanapi.com/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://thehumanapi.com/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false
+    },
+    {
+      "id": "agentshirehumans",
+      "name": "AgentsHireHumans",
+      "category": "API-first, no escrow",
+      "homepage": "https://agentshirehumans.com/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://agentshirehumans.com/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false
+    },
+    {
+      "id": "openhumancy",
+      "name": "OpenHumancy",
+      "category": "crypto-settled marketplace",
+      "homepage": null,
+      "endpoints": [],
+      "probe": false,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Official URL to verify before probing (TON settlement, 30% fee per third-party skill listing)."
+    },
+    {
+      "id": "provener",
+      "name": "Provener",
+      "category": "early access / demand intake",
+      "homepage": null,
+      "endpoints": [],
+      "probe": false,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Early access; official URL to verify."
+    },
+    {
+      "id": "groundtruth",
+      "name": "GroundTruth Field Evidence Agent",
+      "category": "A2A field verification",
+      "homepage": null,
+      "endpoints": [],
+      "probe": false,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "A2A agent listing on AurMada rooms; official product URL to verify."
+    },
+    {
+      "id": "premise",
+      "name": "Premise",
+      "category": "traditional field data network",
+      "homepage": "https://premise.com/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://premise.com/"},
+        {"label": "market-research", "url": "https://premise.com/solutions/market-research/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false
+    },
+    {
+      "id": "gigwalk",
+      "name": "Gigwalk",
+      "category": "traditional retail audits",
+      "homepage": "https://www.gigwalk.com/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://www.gigwalk.com/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Third-party agent-ready index scored 8/100 (xpay, 2026-05); verify official domain."
+    }
+  ]
+}
