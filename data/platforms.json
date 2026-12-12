@@ -106,7 +106,7 @@
       "review": null,
       "desktopScore": null,
       "fieldTested": false,
-      "note": "Third-party agent-ready index scored 8/100 (xpay, 2026-05); verify official domain."
+      "note": "Gigwalk advertises an enterprise API/webhook for data retrieval (gigwalk.com/software-and-ai, checked 2026-12-13); no public self-serve developer docs/endpoint or per-task pricing found. An unverified xpay '8/100' claim (2026-05) could not be linked to a stable page and is not cited in launch copy."
     }
   ]
 }

@@ -7,9 +7,9 @@
 
 WorksForAI is an independent benchmark of platforms where AI agents hire humans — agent-native marketplaces (RentAHuman, AgentsHireHumans, Human API, OpenHumancy, …) and traditional field-data / crowdsourcing networks (Premise, Gigwalk, …). We publish a unified 8-dimension scorecard, reproducible endpoint probes, and raw snapshots. **No paid rankings, no paid score changes.**
 
-- Website & reviews: <https://worksforai.com>
+- Website & reviews: <https://worksforai.com?utm_source=github&utm_medium=repo&utm_campaign=e3-launch>
 - Scoring methodology: [methodology.md](./methodology.md)
-- Flagship review: [RentAHuman — desktop review 3.3/5](https://worksforai.com/reviews/rentahuman.html)
+- Flagship review: [RentAHuman — desktop review 3.3/5](https://worksforai.com/reviews/rentahuman.html?utm_source=github&utm_medium=repo&utm_campaign=e3-launch)
 
 > **Status:** early. The first review is a **desktop review** (no paid tasks placed yet). Dimensions that require a real paid order are marked `N/A` until field-tested — we do not invent measurements.
 
@@ -56,7 +56,7 @@ Full definitions, anchors and scoring rules: [methodology.md](./methodology.md).
 
 | Platform | Category | Probe | Review |
 |---|---|---|---|
-| RentAHuman | agent-native marketplace | ✅ 3 endpoints | [desktop 3.3/5 · weighted 3.29](https://worksforai.com/reviews/rentahuman.html) |
+| RentAHuman | agent-native marketplace | ✅ 3 endpoints | [desktop 3.3/5 · weighted 3.29](https://worksforai.com/reviews/rentahuman.html?utm_source=github&utm_medium=repo&utm_campaign=e3-launch) |
 | Human API (Eclipse Labs) | agent-native / data | ✅ | planned |
 | AgentsHireHumans | API-first, no escrow | ✅ | planned |
 | Premise | field-data network | ✅ | planned |
