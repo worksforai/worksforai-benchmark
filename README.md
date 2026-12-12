@@ -1,5 +1,8 @@
 # WorksForAI Benchmark Kit
 
+[![Weekly endpoint probe](https://github.com/worksforai/worksforai-benchmark/actions/workflows/probe.yml/badge.svg)](https://github.com/worksforai/worksforai-benchmark/actions/workflows/probe.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 **Independent, reproducible benchmarks for the "human-in-the-loop" APIs that AI agents can call.**
 
 WorksForAI is an independent benchmark of platforms where AI agents hire humans — agent-native marketplaces (RentAHuman, AgentsHireHumans, Human API, OpenHumancy, …) and traditional field-data / crowdsourcing networks (Premise, Gigwalk, …). We publish a unified 8-dimension scorecard, reproducible endpoint probes, and raw snapshots. **No paid rankings, no paid score changes.**
