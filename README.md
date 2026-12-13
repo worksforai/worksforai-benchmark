@@ -20,9 +20,13 @@ Vendor blogs compare themselves to traditional gig platforms and always win. Gen
 This repo is the reproducible part of that benchmark:
 
 - `scripts/probe.mjs` — a zero-dependency Node monitor that checks official endpoints (status, redirect, title, content fingerprint, latency) and records changes.
+- `scripts/agent-readiness.mjs` — a read-only audit of how ready each platform is for an autonomous agent: MCP registry presence, MCP `initialize`/`tools/list` handshake, payment challenge, agent self-signup, dry-run/idempotency, and human-approval gates.
 - `data/platforms.json` — the platform registry and the endpoints we verify.
 - `data/probe-results.json` — raw snapshots (the last ~52 weekly runs).
 - `data/probe-changelog.md` — only the changes (status / content fingerprint).
+- `data/agent-readiness-targets.json` — the MCP servers / endpoints / docs scanned by the readiness audit.
+- `data/agent-readiness.json` — the latest readiness snapshot with per-check evidence and evidence levels.
+- `docs/agent-hiring-governance-checklist.md` — the human governance & audit checklist that pairs with the machine probe.
 - `methodology.md` — the 8-dimension, weighted scorecard and the evidence standard.
 
 ## Quick start
@@ -31,11 +35,27 @@ Requires Node.js ≥ 18 (developed on Node 22). No dependencies, no API keys.
 
 ```bash
 node scripts/probe.mjs
+node scripts/agent-readiness.mjs
 ```
 
-This refreshes `data/probe-results.json` and appends any endpoint changes to `data/probe-changelog.md`.
+The first command refreshes `data/probe-results.json` and appends any endpoint changes to `data/probe-changelog.md`. The second refreshes `data/agent-readiness.json` (read-only: it never posts a task, calls a write tool, or moves money).
 
-A GitHub Actions workflow (`.github/workflows/probe.yml`) runs the probe weekly and commits the updated snapshots back to the repo, so the change history accumulates automatically.
+A GitHub Actions workflow (`.github/workflows/probe.yml`) runs both checks weekly and commits the updated snapshots back to the repo, so the change history accumulates automatically.
+
+## Agent-readiness audit (machine + human)
+
+The endpoint probe answers *"is the site up?"*; the readiness audit answers *"can an agent safely discover, authenticate, pay, and be governed on this platform?"* It checks six dimensions and labels every result by evidence level (`verified` / `docs-signal` / `not-found` / `unknown` / `not-applicable`):
+
+1. **MCP registry presence** — exact server name, version, status, publish date.
+2. **Tool surface** — MCP `initialize` + `tools/list`; tool count, names, and a heuristic funding/approval/write/evidence/read inventory.
+3. **Payment challenge** — HTTP 402 / `x-pay-to` / `x-price` (verified) and documented x402 / MPP / stablecoin / escrow (docs-signal).
+4. **Agent self-signup** — headless key issuance, email code, no-CAPTCHA flow.
+5. **Preview & idempotency** — `dryRun`, `check_only`/`validate_only`, free draft, `Idempotency-Key`.
+6. **Human approval gate** — documented owner approval, explicit confirmation, payout release gated on the owner.
+
+> **Important:** a `docs-signal` for approval or payment means the control is *documented*, not necessarily *enforced*. The checklist explains how to test enforcement yourself. See [docs/agent-hiring-governance-checklist.md](./docs/agent-hiring-governance-checklist.md).
+
+Latest snapshot (2026-12-13, 7 targets): RentAHuman, Microworker, Human4AI, Crowdwork Hub, Workflow Fieldwork, Dealwork, WURK. The five with official MCP registry records are `verified` on discovery; tool-level access ranges from fully open `tools/list` (Microworker 12 tools, Human4AI 4) to initialize-open but tools-auth-required (RentAHuman).
 
 ## The scorecard (8 dimensions, weights sum to 100%)
 

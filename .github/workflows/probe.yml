@@ -21,14 +21,17 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run probe
+      - name: Run endpoint probe
         run: node scripts/probe.mjs
+
+      - name: Run agent-readiness audit
+        run: node scripts/agent-readiness.mjs
 
       - name: Commit updated snapshots
         run: |
           git config user.name "worksforai-bot"
           git config user.email "bot@worksforai.com"
-          git add data/probe-results.json data/probe-changelog.md
+          git add data/probe-results.json data/probe-changelog.md data/agent-readiness.json
           if git diff --cached --quiet; then
             echo "No data changes to commit."
           else

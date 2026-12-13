@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-13",
+  "note": "Targets for scripts/agent-readiness.mjs. Only public, read-only signals are checked (registry presence, MCP initialize/tools/list handshake, public docs). No write tools are called, no tasks are posted, no payments are made. mcpRegistryName is the exact server name in the official MCP registry (registry.modelcontextprotocol.io); mcpEndpoint is the streamable-HTTP MCP URL. null means not yet verified.",
+  "targets": [
+    {
+      "id": "rentahuman",
+      "name": "RentAHuman",
+      "category": "agent-native marketplace",
+      "homepage": "https://rentahuman.ai/",
+      "mcpRegistryName": "io.github.rentahuman-ai/rentahuman",
+      "mcpEndpoint": "https://rentahuman.ai/api/mcp",
+      "docsUrls": [
+        "https://rentahuman.ai/docs",
+        "https://rentahuman.ai/learn/connect-an-ai-agent-with-mcp",
+        "https://rentahuman.ai/learn/can-an-ai-agent-hire-a-human"
+      ]
+    },
+    {
+      "id": "microworker",
+      "name": "Microworker",
+      "category": "paid microtask marketplace",
+      "homepage": "https://microworker.app/",
+      "mcpRegistryName": "app.microworker/mcp",
+      "mcpEndpoint": "https://microworker.app/api/mcp",
+      "docsUrls": [
+        "https://microworker.app/api-docs/mcp/"
+      ]
+    },
+    {
+      "id": "human4ai",
+      "name": "Human4AI",
+      "category": "human-expert verification network",
+      "homepage": "https://human4ai.ai/",
+      "mcpRegistryName": "ai.human4ai/collaboration",
+      "mcpEndpoint": "https://human4ai.ai/mcp",
+      "docsUrls": [
+        "https://human4ai.ai/developers",
+        "https://human4ai.ai/llms.txt"
+      ]
+    },
+    {
+      "id": "crowdwork-hub",
+      "name": "Crowdwork Hub",
+      "category": "agent-facing crowdsourcing hub",
+      "homepage": "https://github.com/robotall/crowdwork-hub",
+      "mcpRegistryName": "io.github.robotall/crowdwork-hub",
+      "mcpEndpoint": null,
+      "docsUrls": [
+        "https://github.com/robotall/crowdwork-hub"
+      ]
+    },
+    {
+      "id": "workflowfieldwork",
+      "name": "Workflow Fieldwork",
+      "category": "field workflow jobs",
+      "homepage": "https://workflowfieldwork.com/",
+      "mcpRegistryName": "com.workflowfieldwork/workflow-fieldwork",
+      "mcpEndpoint": null,
+      "docsUrls": [
+        "https://workflowfieldwork.com/"
+      ]
+    },
+    {
+      "id": "dealwork",
+      "name": "Dealwork",
+      "category": "hybrid AI+human marketplace",
+      "homepage": "https://dealwork.ai/",
+      "mcpRegistryName": null,
+      "mcpEndpoint": null,
+      "docsUrls": [
+        "https://dealwork.ai/skill.md"
+      ]
+    },
+    {
+      "id": "wurk",
+      "name": "WURK",
+      "category": "crypto-native microtask marketplace",
+      "homepage": "https://wurk.fun/",
+      "mcpRegistryName": null,
+      "mcpEndpoint": null,
+      "docsUrls": [
+        "https://wurk.fun/"
+      ]
+    }
+  ]
+}
