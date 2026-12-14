@@ -17,3 +17,7 @@ OpenHumancy, Provener and GroundTruth are registered in `platforms.json` but ski
 ## 2026-12-12T14:01:07.562Z
 
 - **Gigwalk** / homepage (https://www.gigwalk.com/): content fingerprint changed
+
+## 2026-12-14T10:44:24.246Z
+
+- **Premise** / market-research (https://premise.com/solutions/market-research/): content fingerprint changed

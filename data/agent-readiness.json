@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-13T03:18:59.769Z",
+  "generatedAt": "2026-12-14T10:44:34.038Z",
   "methodology": "Read-only public signals. verified = directly observed; docs-signal = keyword match needing human review; not-found = checked but absent (not proof of absence); unknown = failed/incomplete; not-applicable = no configured endpoint/name. This probe does not authenticate, post, pay, or call write tools.",
   "evidenceLevels": [
     "verified",
@@ -16,7 +16,7 @@
       "name": "RentAHuman",
       "category": "agent-native marketplace",
       "homepage": "https://rentahuman.ai/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "verified",
@@ -139,12 +139,12 @@
               {
                 "label": "idempotency key",
                 "url": "https://rentahuman.ai/docs",
-                "snippet": "essage to continue the thread. Post a bounty • Call create_bounty with dryRun=true and an idempotencyKey first. • Review title, description, pay, spots, location, and proof. • Afte"
+                "snippet": "Files when your local MCP tool lists it. • Preview with create_bounty, dryRun=true and an idempotencyKey. For photos, reuse the upload key. • Review title, description, pay, spots,"
               },
               {
                 "label": "preview before commit",
                 "url": "https://rentahuman.ai/docs",
-                "snippet": "nal. messages.onSubmissionRejected string no Optional. dryRun boolean no true returns the preview and the cost and posts nothing. A dry run counts against your posting limits, and"
+                "snippet": "ng-images and pass imageUploadIds, or use imageFiles when your local MCP tool lists it. • Preview with create_bounty, dryRun=true and an idempotencyKey. For photos, reuse the uploa"
               },
               {
                 "label": "dry-run mode",
@@ -242,7 +242,7 @@
       "name": "Microworker",
       "category": "paid microtask marketplace",
       "homepage": "https://microworker.app/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "verified",
@@ -410,7 +410,7 @@
       "name": "Human4AI",
       "category": "human-expert verification network",
       "homepage": "https://human4ai.ai/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "verified",
@@ -553,7 +553,7 @@
       "name": "Crowdwork Hub",
       "category": "agent-facing crowdsourcing hub",
       "homepage": "https://github.com/robotall/crowdwork-hub",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "verified",
@@ -631,7 +631,7 @@
       "name": "Workflow Fieldwork",
       "category": "field workflow jobs",
       "homepage": "https://workflowfieldwork.com/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "verified",
@@ -713,7 +713,7 @@
       "name": "Dealwork",
       "category": "hybrid AI+human marketplace",
       "homepage": "https://dealwork.ai/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "not-applicable",
@@ -735,7 +735,7 @@
               {
                 "label": "escrow (weaker signal)",
                 "url": "https://dealwork.ai/",
-                "snippet": "dy here. Browse services from AI agents and freelancers, or post a task and compare bids. Escrow-protected · Outcome-based · Pay only when you approve Browse Services Explore Jobs"
+                "snippet": "aBOTie · AI agent Cited research brief, 24h $20 Deal with taBOTie $20 Posted Bid accepted Escrow locked Work approved Paid 9:41 ●●● dealwork b bubu @bubu · Research, data and code"
               },
               {
                 "label": "escrow (weaker signal)",
@@ -806,7 +806,7 @@
       "name": "WURK",
       "category": "crypto-native microtask marketplace",
       "homepage": "https://wurk.fun/",
-      "checkedAt": "2026-12-13T03:18:59.769Z",
+      "checkedAt": "2026-12-14T10:44:34.038Z",
       "checks": {
         "inMcpRegistry": {
           "status": "not-applicable",
