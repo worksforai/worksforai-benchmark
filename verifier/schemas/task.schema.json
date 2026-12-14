@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worksforai.com/schema/task.schema.json",
+  "title": "Human task",
+  "description": "A task an agent or human buyer posts for a human worker. Same state machine for both buyer types.",
+  "type": "object",
+  "required": ["id", "template", "title", "targetUrl", "targetDomain", "steps", "questions", "budgetUsd", "evidenceLevel", "status", "createdAt"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^T-[0-9]{8}-[0-9]{3,}$" },
+    "template": { "enum": ["human-qa", "field-verification", "audio-collection"] },
+    "title": { "type": "string", "minLength": 3, "maxLength": 160 },
+    "targetUrl": { "type": "string", "minLength": 8 },
+    "targetDomain": { "type": "string", "minLength": 3 },
+    "steps": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string", "minLength": 1 } },
+    "questions": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string", "minLength": 1 } },
+    "budgetUsd": { "type": "number", "minimum": 0.5, "maximum": 10000 },
+    "evidenceLevel": { "enum": ["L0", "L1", "L2", "L3"] },
+    "evidenceRules": {
+      "type": "object",
+      "required": ["minSec", "maxSec"],
+      "properties": {
+        "minSec": { "type": "integer", "minimum": 0 },
+        "maxSec": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "selfFunded": { "type": "boolean" },
+    "buyerType": { "enum": ["human", "agent"] },
+    "buyerId": { "type": "string" },
+    "status": {
+      "enum": ["draft", "open", "assigned", "in_progress", "evidence_submitted", "auto_check", "check_done", "human_review", "approved", "settlement_attested", "closed", "disputed", "cancelled", "expired"]
+    },
+    "challenge": { "type": ["object", "null"] },
+    "createdAt": { "type": "string" }
+  },
+  "additionalProperties": true
+}

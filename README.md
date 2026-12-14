@@ -1,6 +1,7 @@
 # WorksForAI Benchmark Kit
 
 [![Weekly endpoint probe](https://github.com/worksforai/worksforai-benchmark/actions/workflows/probe.yml/badge.svg)](https://github.com/worksforai/worksforai-benchmark/actions/workflows/probe.yml)
+[![Verifier tests](https://github.com/worksforai/worksforai-benchmark/actions/workflows/verifier.yml/badge.svg)](https://github.com/worksforai/worksforai-benchmark/actions/workflows/verifier.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 
 **Independent, reproducible benchmarks for the "human-in-the-loop" APIs that AI agents can call.**
@@ -27,6 +28,7 @@ This repo is the reproducible part of that benchmark:
 - `data/agent-readiness-targets.json` — the MCP servers / endpoints / docs scanned by the readiness audit.
 - `data/agent-readiness.json` — the latest readiness snapshot with per-check evidence and evidence levels.
 - `docs/agent-hiring-governance-checklist.md` — the human governance & audit checklist that pairs with the machine probe.
+- `verifier/` — the open-source offline **evidence verifier** for human-work packages: Ed25519 dual signatures + random-challenge/media/duration/domain/answer checks, a Node CLI, the same browser module used at [worksforai.com/verify.html](https://worksforai.com/verify.html), five JSON Schemas, and a 10-test suite.
 - `methodology.md` — the 8-dimension, weighted scorecard and the evidence standard.
 
 ## Quick start
@@ -57,6 +59,17 @@ The endpoint probe answers *"is the site up?"*; the readiness audit answers *"ca
 
 Latest snapshot (2026-12-13, 7 targets): RentAHuman, Microworker, Human4AI, Crowdwork Hub, Workflow Fieldwork, Dealwork, WURK. The five with official MCP registry records are `verified` on discovery; tool-level access ranges from fully open `tools/list` (Microworker 12 tools, Human4AI 4) to initialize-open but tools-auth-required (RentAHuman).
 
+## Evidence verifier (open source)
+
+The benchmark also ships the verifier for the **human-qa** template of the WorksForAI marketplace: an AI agent orders a human to record a screen acceptance test; the worker submits a random-challenge answer, media hash, duration/domain/answer checks, and a dual-signed package. Anyone can re-verify it offline — no account, no server, no upload.
+
+```bash
+node verifier/src/verify-cli.mjs path/to/evidence-package.json   # exit 0 valid / 1 invalid
+cd verifier && node --test                                        # 10 tests
+```
+
+The browser module (`verifier/browser/verify.js`) is the exact code behind <https://worksforai.com/verify.html>; a parity test proves Node and browser agree. See [`verifier/README.md`](./verifier/README.md) for the evidence format, schemas and security model.
+
 ## The scorecard (8 dimensions, weights sum to 100%)
 
 | # | Dimension | Weight | What we check (reproducible) |
@@ -81,11 +94,18 @@ Full definitions, anchors and scoring rules: [methodology.md](./methodology.md).
 | AgentsHireHumans | API-first, no escrow | ✅ | planned |
 | Premise | field-data network | ✅ | planned |
 | Gigwalk | retail audits | ✅ | planned |
+| Hire a Human | agent-native, KYC + Stripe escrow, 10% worker fee | ✅ | planned |
+| HireHuman | fixed-price errands, timestamped photo proof | ✅ | planned |
+| GigNGo | local services, membership + direct pay, no commission | ✅ | planned |
+| Quest (Hire a Human) | local tasks, Stripe payment link, agent never pays | ✅ | planned |
+| HumanPing | escrow wallet + USDC, 18% fee | ✅ | planned |
+| GoHireHumans | bidirectional REST + MCP, 1% + 3% processing | ✅ | planned |
+| MeatLayer | in-chat MCP plugin, 15% fee | ✅ | planned |
 | OpenHumancy | crypto-settled | ⏳ URL to verify | planned |
 | Provener | demand intake | ⏳ URL to verify | planned |
 | GroundTruth | A2A field verification | ⏳ URL to verify | planned |
 
-The baseline probe run (2026-12-12) reached 5/5 monitored platforms on every endpoint (HTTP 200).
+The registry (`data/platforms.json`) now tracks 15 platforms. The baseline probe run (2026-12-12) reached 5/5 monitored platforms on every endpoint (HTTP 200); the 2026-12-14 batch of seven was added after a third-round competitor scan, with homepages curl-checked and facts sourced from official pages.
 
 ## Neutrality & labels
 

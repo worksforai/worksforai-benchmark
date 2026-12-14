@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "agentKeyId": "ak-demo-agent-001",
+  "ownerKeyId": "ok-demo-owner-001",
+  "defaultDeny": true,
+  "limits": { "perTaskUsd": 12, "dailyUsd": 60, "maxTasksPerDay": 5 },
+  "categoryWhitelist": ["human-qa"],
+  "allowedDomains": ["worksforai.com"],
+  "allowedActions": ["create_task", "get_evidence", "verify_evidence", "approve_work"],
+  "approvalRequired": [],
+  "killSwitch": false
+}

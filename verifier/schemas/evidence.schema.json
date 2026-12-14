@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worksforai.com/schema/evidence.schema.json",
+  "title": "Verifiable evidence package",
+  "description": "Self-contained evidence package: worker signs the core, platform signs the package. Offline-verifiable.",
+  "type": "object",
+  "required": ["version", "taskId", "template", "taskSnapshot", "challenge", "submission", "workerPubKey", "workerSig", "platformPubKey", "platformSig"],
+  "properties": {
+    "version": { "const": "1.0" },
+    "taskId": { "type": "string" },
+    "template": { "enum": ["human-qa", "field-verification", "audio-collection"] },
+    "taskSnapshot": {
+      "type": "object",
+      "required": ["targetDomain", "questionCount", "evidenceRules"],
+      "properties": {
+        "targetDomain": { "type": "string" },
+        "questionCount": { "type": "integer", "minimum": 1 },
+        "evidenceRules": { "type": "object" }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "required": ["kind", "code", "issuedAt", "expiresAt"],
+      "properties": {
+        "kind": { "const": "qa_code" },
+        "code": { "type": "string", "minLength": 4 },
+        "instruction": { "type": "string" },
+        "issuedAt": { "type": "string" },
+        "expiresAt": { "type": "string" },
+        "ttlSec": { "type": "integer" }
+      }
+    },
+    "submission": {
+      "type": "object",
+      "required": ["capturedAt", "durationSec", "domain", "answers", "challengeAnswer", "mediaSha256"],
+      "properties": {
+        "capturedAt": { "type": "string" },
+        "durationSec": { "type": "integer", "minimum": 0 },
+        "targetUrl": { "type": "string" },
+        "domain": { "type": "string" },
+        "answers": { "type": "array", "items": { "type": "string" } },
+        "challengeAnswer": { "type": "string" },
+        "mediaSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "frameHashes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "checks": { "type": ["object", "null"] },
+    "workerPubKey": { "type": "string", "minLength": 20 },
+    "workerSig": { "type": "string", "minLength": 20 },
+    "platformPubKey": { "type": "string", "minLength": 20 },
+    "platformSig": { "type": "string", "minLength": 20 }
+  },
+  "additionalProperties": true
+}

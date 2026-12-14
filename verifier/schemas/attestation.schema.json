@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worksforai.com/schema/attestation.schema.json",
+  "title": "Settlement attestation",
+  "description": "Non-custodial settlement record: buyer pays worker directly, platform only hashes and attests the receipt.",
+  "type": "object",
+  "required": ["id", "taskId", "method", "payerId", "payeeId", "amountUsd", "paidAt", "receiptSha256"],
+  "properties": {
+    "id": { "type": "string" },
+    "taskId": { "type": "string" },
+    "method": { "enum": ["paypal", "bank", "x402", "mpp", "other"] },
+    "payerId": { "type": "string" },
+    "payeeId": { "type": "string" },
+    "amountUsd": { "type": "number", "minimum": 0 },
+    "paidAt": { "type": "string" },
+    "receiptSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "txnRef": { "type": ["string", "null"] },
+    "note": { "type": "string" }
+  },
+  "additionalProperties": true
+}

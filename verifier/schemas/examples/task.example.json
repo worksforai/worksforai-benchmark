@@ -1,0 +1,18 @@
+{
+  "id": "T-20261214-001",
+  "template": "human-qa",
+  "title": "Human acceptance test of worksforai.com homepage",
+  "targetUrl": "https://worksforai.com/",
+  "targetDomain": "worksforai.com",
+  "steps": ["Open the homepage on a desktop browser", "Click the Methodology link", "Report the first scorecard dimension"],
+  "questions": ["Any horizontal overflow?", "Methodology reachable in one click?", "First dimension name?"],
+  "budgetUsd": 10,
+  "evidenceLevel": "L2",
+  "evidenceRules": { "minSec": 60, "maxSec": 1800 },
+  "selfFunded": true,
+  "buyerType": "agent",
+  "buyerId": "agent-demo",
+  "status": "draft",
+  "challenge": null,
+  "createdAt": "2026-12-14T00:00:00.000Z"
+}

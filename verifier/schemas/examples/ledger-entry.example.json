@@ -1,0 +1,18 @@
+{
+  "seq": 1,
+  "ts": "2026-12-14T00:00:00.000Z",
+  "taskId": "T-20261214-001",
+  "template": "human-qa",
+  "evidenceLevel": "L2",
+  "status": "closed",
+  "buyerType": "agent",
+  "workerId": "W-001",
+  "amountUsd": 10,
+  "feeUsd": 0,
+  "selfFunded": true,
+  "deliverySec": 3600,
+  "evidenceSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "attestationSha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+}

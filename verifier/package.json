@@ -1,0 +1,15 @@
+{
+  "name": "worksforai-evidence-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Offline zero-dependency verifier for WorksForAI human-work evidence packages (Ed25519 dual signatures + machine checks).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node src/verify-cli.mjs"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worksforai.com/schema/policy.schema.json",
+  "title": "Agent governance policy",
+  "description": "Owner-bound policy enforced server-side. New agent keys default-deny. Agent cannot modify its own policy.",
+  "type": "object",
+  "required": ["version", "agentKeyId", "ownerKeyId", "defaultDeny", "limits", "categoryWhitelist", "allowedActions", "approvalRequired", "killSwitch"],
+  "properties": {
+    "version": { "const": 1 },
+    "agentKeyId": { "type": "string" },
+    "ownerKeyId": { "type": "string" },
+    "defaultDeny": { "type": "boolean" },
+    "limits": {
+      "type": "object",
+      "required": ["perTaskUsd", "dailyUsd", "maxTasksPerDay"],
+      "properties": {
+        "perTaskUsd": { "type": "number", "minimum": 0 },
+        "dailyUsd": { "type": "number", "minimum": 0 },
+        "maxTasksPerDay": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "categoryWhitelist": { "type": "array", "items": { "type": "string" } },
+    "allowedDomains": { "type": "array", "items": { "type": "string" } },
+    "allowedActions": { "type": "array", "items": { "type": "string" } },
+    "approvalRequired": { "type": "array", "items": { "type": "string" } },
+    "killSwitch": { "type": "boolean" }
+  },
+  "additionalProperties": true
+}

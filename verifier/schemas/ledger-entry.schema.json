@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://worksforai.com/schema/ledger-entry.schema.json",
+  "title": "Public ledger entry",
+  "description": "Append-only, hash-chained public record. Self-funded seed tasks are always marked.",
+  "type": "object",
+  "required": ["seq", "ts", "taskId", "template", "evidenceLevel", "status", "buyerType", "amountUsd", "feeUsd", "selfFunded", "evidenceSha256", "attestationSha256", "prevHash", "hash"],
+  "properties": {
+    "seq": { "type": "integer", "minimum": 1 },
+    "ts": { "type": "string" },
+    "taskId": { "type": "string" },
+    "template": { "type": "string" },
+    "evidenceLevel": { "enum": ["L0", "L1", "L2", "L3"] },
+    "status": { "type": "string" },
+    "buyerType": { "enum": ["human", "agent"] },
+    "workerId": { "type": "string" },
+    "amountUsd": { "type": "number", "minimum": 0 },
+    "feeUsd": { "type": "number", "minimum": 0 },
+    "selfFunded": { "type": "boolean" },
+    "deliverySec": { "type": ["integer", "null"] },
+    "evidenceSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "attestationSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "prevHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  },
+  "additionalProperties": true
+}
