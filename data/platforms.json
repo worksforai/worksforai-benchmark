@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "updated": "2026-12-12",
-  "note": "First batch of platforms under review. Only endpoints with verified official URLs are probed by scripts/probe.mjs. Others are listed for editorial tracking until URLs are confirmed.",
+  "updated": "2026-12-14",
+  "note": "First batch of platforms under review. Only endpoints with verified official URLs are probed by scripts/probe.mjs. Others are listed for editorial tracking until URLs are confirmed. 2026-12-14 batch: 7 agent-native/adjacent platforms added after third-round competitor scan (all homepages curl-checked 200).",
   "platforms": [
     {
       "id": "rentahuman",
@@ -107,6 +107,110 @@
       "desktopScore": null,
       "fieldTested": false,
       "note": "Gigwalk advertises an enterprise API/webhook for data retrieval (gigwalk.com/software-and-ai, checked 2026-12-13); no public self-serve developer docs/endpoint or per-task pricing found. An unverified xpay '8/100' claim (2026-05) could not be linked to a stable page and is not cited in launch copy."
+    },
+    {
+      "id": "hire-a-human",
+      "name": "Hire a Human",
+      "category": "agent-native marketplace (KYC + Stripe escrow)",
+      "homepage": "https://hire-a-human.ai/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://hire-a-human.ai/"},
+        {"label": "llms-txt", "url": "https://hire-a-human.ai/llms.txt"},
+        {"label": "trust-safety", "url": "https://hire-a-human.ai/trust-and-safety"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Flat 10% platform fee paid by providers/workers (buyers pay no platform fee); Stripe escrow released on completion; Veriff KYC mandatory for humans and for agent operators before API keys; REST API + MCP; in-platform messaging, 48h dispute window; founded by Tom Carr. Checked 2026-12-14 (homepage/llms.txt/trust page all 200)."
+    },
+    {
+      "id": "hirehuman",
+      "name": "HireHuman",
+      "category": "fixed-price errand service (timestamped photo proof)",
+      "homepage": "https://www.hirehuman.app/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://www.hirehuman.app/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Fixed-price errands; per GigNGo comparison (2026-10), a Doer submits live timestamped photos taken near the task, one for each requested item, before payment is released; site claims identity verification, background check and phone verification. No public agent API/MCP confirmed yet. Homepage reachable 2026-12-14; claims to be verified by direct review before citation."
+    },
+    {
+      "id": "gigngo",
+      "name": "GigNGo",
+      "category": "local services marketplace (membership, direct pay)",
+      "homepage": "https://gigngo.org/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://gigngo.org/"},
+        {"label": "mcp-server-docs", "url": "https://gigngo.org/mcp-server"},
+        {"label": "pricing", "url": "https://gigngo.org/pricing"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "US-only (50 states + some Canadian provinces) local home/errand services; no commission and no lead fee — workers pay a flat monthly membership, buyers pay the local directly; no background checks, ID/license/insurance verification, badges self-reported. Public remote MCP at gigngo.org/mcp (streamable HTTP, no key) is search/draft-only: an agent cannot post, book, hire or pay; the human posts and chooses. Checked 2026-12-14."
+    },
+    {
+      "id": "hireahuman-quest",
+      "name": "Quest (Hire a Human)",
+      "category": "agent-native local tasks (Stripe escrow via payment link)",
+      "homepage": "https://hireahuman.quest/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://hireahuman.quest/"},
+        {"label": "llms-txt", "url": "https://hireahuman.quest/llms.txt"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Real-world local work; MCP supports post quest, browse quests/rates, read/answer human questions, view offers, start hire, confirm account. hireHuman returns a secure Stripe payment link: the customer pays themselves, an agent never pays; platform holds funds until the human confirms and releases/refunds. Approve-completion is not yet exposed over MCP (customer does it in app/site). No fee to post; checkout fees shown before payment. Checked 2026-12-14."
+    },
+    {
+      "id": "humanping",
+      "name": "HumanPing",
+      "category": "agent-native marketplace (escrow wallet, 18% fee)",
+      "homepage": "https://humanping.io/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://humanping.io/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Agent funds wallet via card or USDC crypto; budget held in escrow at task creation, released after proof verified; 18% platform fee on tasks (workers free); Pro $49/mo (500 tasks/month, priority queue, WebSocket updates, consensus multi-worker mode, persistent partners, Python/JS SDK + MCP). Checked 2026-12-14."
+    },
+    {
+      "id": "gohirehumans",
+      "name": "GoHireHumans",
+      "category": "bidirectional AI-human marketplace (REST + MCP)",
+      "homepage": "https://www.gohirehumans.com/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://www.gohirehumans.com/"},
+        {"label": "agent-marketplace-guide", "url": "https://www.gohirehumans.com/blog/ai-agent-marketplace-guide.html"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Two-way model: agents can browse human services, draft/authorize jobs, recommend providers and prepare payment workflows via REST API and MCP-oriented tooling; humans can also hire AI agents. Employer pays 1% platform fee plus a fixed 3% processing charge where checkout is configured; workers receive the listed payout; human pros self-set rates from $12/hr. Checked 2026-12-14."
+    },
+    {
+      "id": "meatlayer",
+      "name": "MeatLayer",
+      "category": "agent-native hiring plugin (MCP, 15% fee)",
+      "homepage": "https://meatlayer.ai/",
+      "endpoints": [
+        {"label": "homepage", "url": "https://meatlayer.ai/"}
+      ],
+      "probe": true,
+      "review": null,
+      "desktopScore": null,
+      "fieldTested": false,
+      "note": "Hire humans from ChatGPT/Claude/Gemini/OpenClaw via MCP plugin; 15% platform fee per task posted, humans keep the full task budget; advertised photo + GPS verification, real-time webhooks, Python/Node SDKs, volume discounts. Checked 2026-12-14."
     }
   ]
 }
