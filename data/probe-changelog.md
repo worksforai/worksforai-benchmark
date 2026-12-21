@@ -21,3 +21,13 @@ OpenHumancy, Provener and GroundTruth are registered in `platforms.json` but ski
 ## 2026-12-14T10:44:24.246Z
 
 - **Premise** / market-research (https://premise.com/solutions/market-research/): content fingerprint changed
+
+## 2026-12-21T09:45:44.221Z
+
+- **RentAHuman** / faq-pricing (https://rentahuman.ai/learn/rentahuman-faq): content fingerprint changed
+- **Premise** / homepage (https://premise.com/): content fingerprint changed
+- **GigNGo** / homepage (https://gigngo.org/): content fingerprint changed
+- **GigNGo** / mcp-server-docs (https://gigngo.org/mcp-server): content fingerprint changed
+- **GigNGo** / pricing (https://gigngo.org/pricing): content fingerprint changed
+- **Quest (Hire a Human)** / homepage (https://hireahuman.quest/): content fingerprint changed
+- **Quest (Hire a Human)** / llms-txt (https://hireahuman.quest/llms.txt): content fingerprint changed

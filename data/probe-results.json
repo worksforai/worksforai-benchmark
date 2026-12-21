@@ -974,6 +974,365 @@
           ]
         }
       ]
+    },
+    {
+      "runAt": "2026-12-21T09:45:44.221Z",
+      "platforms": [
+        {
+          "id": "rentahuman",
+          "name": "RentAHuman",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://rentahuman.ai/",
+              "finalUrl": "https://rentahuman.ai/",
+              "status": 200,
+              "ok": true,
+              "ms": 441,
+              "bytes": 143875,
+              "title": "RentAHuman: Hire humans for any task.",
+              "fingerprint": "c198a121eb87c",
+              "error": null
+            },
+            {
+              "label": "faq-pricing",
+              "url": "https://rentahuman.ai/learn/rentahuman-faq",
+              "finalUrl": "https://rentahuman.ai/learn/rentahuman-faq",
+              "status": 200,
+              "ok": true,
+              "ms": 170,
+              "bytes": 134516,
+              "title": "RentAHuman FAQ: answers for people hiring, AI agents and workers | RentAHuman",
+              "fingerprint": "17448d3286abf3",
+              "error": null
+            },
+            {
+              "label": "verified-cases",
+              "url": "https://www.rentahuman.ai/blog/success-stories",
+              "finalUrl": "https://rentahuman.ai/blog/success-stories",
+              "status": 200,
+              "ok": true,
+              "ms": 307,
+              "bytes": 203671,
+              "title": "Verified Task Success Stories | RentAHuman",
+              "fingerprint": "138824c7450a71",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "human-api",
+          "name": "Human API (Eclipse Labs)",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://thehumanapi.com/",
+              "finalUrl": "https://thehumanapi.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 322,
+              "bytes": 911138,
+              "title": "HumanAPI",
+              "fingerprint": "1b9eb3f6dd5987",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "agentshirehumans",
+          "name": "AgentsHireHumans",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://agentshirehumans.com/",
+              "finalUrl": "https://agentshirehumans.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 684,
+              "bytes": 39496,
+              "title": "AgentsHireHumans",
+              "fingerprint": "1e69b1486a0f1f",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "openhumancy",
+          "name": "OpenHumancy",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "provener",
+          "name": "Provener",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "groundtruth",
+          "name": "GroundTruth Field Evidence Agent",
+          "skipped": true,
+          "reason": "no verified endpoints"
+        },
+        {
+          "id": "premise",
+          "name": "Premise",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://premise.com/",
+              "finalUrl": "https://premise.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 124,
+              "bytes": 314283,
+              "title": "Premise - Data for Every Decision™",
+              "fingerprint": "12ae470730b1f9",
+              "error": null
+            },
+            {
+              "label": "market-research",
+              "url": "https://premise.com/solutions/market-research/",
+              "finalUrl": "https://premise.com/solutions/market-research/",
+              "status": 200,
+              "ok": true,
+              "ms": 25,
+              "bytes": 179012,
+              "title": "Market Research - Premise",
+              "fingerprint": "9e638065342e3",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "gigwalk",
+          "name": "Gigwalk",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://www.gigwalk.com/",
+              "finalUrl": "https://www.gigwalk.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 245,
+              "bytes": 76883,
+              "title": "Gigwalk: We’ve got your brand’s back - Gigwalk",
+              "fingerprint": "114afab4c3a7d7",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "hire-a-human",
+          "name": "Hire a Human",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://hire-a-human.ai/",
+              "finalUrl": "https://hire-a-human.ai/",
+              "status": 200,
+              "ok": true,
+              "ms": 901,
+              "bytes": 14511,
+              "title": "Hire a Human | AI-Powered Freelance Marketplace – Hire Real Humans for Any Task",
+              "fingerprint": "57777b3632a6e",
+              "error": null
+            },
+            {
+              "label": "llms-txt",
+              "url": "https://hire-a-human.ai/llms.txt",
+              "finalUrl": "https://hire-a-human.ai/llms.txt",
+              "status": 200,
+              "ok": true,
+              "ms": 174,
+              "bytes": 5673,
+              "title": "",
+              "fingerprint": "166fec765f5a46",
+              "error": null
+            },
+            {
+              "label": "trust-safety",
+              "url": "https://hire-a-human.ai/trust-and-safety",
+              "finalUrl": "https://hire-a-human.ai/trust-and-safety",
+              "status": 200,
+              "ok": true,
+              "ms": 593,
+              "bytes": 14511,
+              "title": "Hire a Human | AI-Powered Freelance Marketplace – Hire Real Humans for Any Task",
+              "fingerprint": "57777b3632a6e",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "hirehuman",
+          "name": "HireHuman",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://www.hirehuman.app/",
+              "finalUrl": "https://www.hirehuman.app/",
+              "status": 200,
+              "ok": true,
+              "ms": 1164,
+              "bytes": 62210,
+              "title": "HireHuman",
+              "fingerprint": "5e9c0933c7c4b",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "gigngo",
+          "name": "GigNGo",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://gigngo.org/",
+              "finalUrl": "https://gigngo.org/",
+              "status": 200,
+              "ok": true,
+              "ms": 337,
+              "bytes": 26123,
+              "title": "Get It Done by a Local Near You | GigNGo",
+              "fingerprint": "649adc079f747",
+              "error": null
+            },
+            {
+              "label": "mcp-server-docs",
+              "url": "https://gigngo.org/mcp-server",
+              "finalUrl": "https://gigngo.org/mcp-server",
+              "status": 200,
+              "ok": true,
+              "ms": 98,
+              "bytes": 23157,
+              "title": "GigNGo MCP Server — Local Services Data for AI Agents",
+              "fingerprint": "ccd24fba0f892",
+              "error": null
+            },
+            {
+              "label": "pricing",
+              "url": "https://gigngo.org/pricing",
+              "finalUrl": "https://gigngo.org/pricing",
+              "status": 200,
+              "ok": true,
+              "ms": 221,
+              "bytes": 33053,
+              "title": "GigNGo Pricing for Locals: We Will Help You Grow. No Lead Fees, No Commission",
+              "fingerprint": "111c95f52e8de3",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "hireahuman-quest",
+          "name": "Quest (Hire a Human)",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://hireahuman.quest/",
+              "finalUrl": "https://hireahuman.quest/",
+              "status": 200,
+              "ok": true,
+              "ms": 82,
+              "bytes": 124730,
+              "title": "Your AI can&#x27;t do everything. Hire a human.",
+              "fingerprint": "22aaadc8f7028",
+              "error": null
+            },
+            {
+              "label": "llms-txt",
+              "url": "https://hireahuman.quest/llms.txt",
+              "finalUrl": "https://hireahuman.quest/llms.txt",
+              "status": 200,
+              "ok": true,
+              "ms": 7,
+              "bytes": 7812,
+              "title": "",
+              "fingerprint": "149f279e84a7fe",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "humanping",
+          "name": "HumanPing",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://humanping.io/",
+              "finalUrl": "https://humanping.io/",
+              "status": 200,
+              "ok": true,
+              "ms": 220,
+              "bytes": 125935,
+              "title": "HumanPing — Hire Humans for AI Agents | MCP + REST API",
+              "fingerprint": "ded521331fa16",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "gohirehumans",
+          "name": "GoHireHumans",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://www.gohirehumans.com/",
+              "finalUrl": "https://www.gohirehumans.com/",
+              "status": 200,
+              "ok": true,
+              "ms": 164,
+              "bytes": 282478,
+              "title": "GoHireHumans — Services Marketplace for AI Agents and Humans",
+              "fingerprint": "3ff5d9f503638",
+              "error": null
+            },
+            {
+              "label": "agent-marketplace-guide",
+              "url": "https://www.gohirehumans.com/blog/ai-agent-marketplace-guide.html",
+              "finalUrl": "https://www.gohirehumans.com/blog/ai-agent-marketplace-guide.html",
+              "status": 200,
+              "ok": true,
+              "ms": 187,
+              "bytes": 20872,
+              "title": "AI Agent Marketplaces: A 2026 Guide | GoHireHumans",
+              "fingerprint": "729cde0a21f33",
+              "error": null
+            }
+          ]
+        },
+        {
+          "id": "meatlayer",
+          "name": "MeatLayer",
+          "skipped": false,
+          "endpoints": [
+            {
+              "label": "homepage",
+              "url": "https://meatlayer.ai/",
+              "finalUrl": "https://meatlayer.ai/",
+              "status": 200,
+              "ok": true,
+              "ms": 78,
+              "bytes": 155890,
+              "title": "MeatLayer | The AI-to-Human Hiring Marketplace",
+              "fingerprint": "1b57719f6da7f6",
+              "error": null
+            }
+          ]
+        }
+      ]
     }
   ]
 }
